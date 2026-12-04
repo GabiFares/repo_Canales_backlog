@@ -1,0 +1,51 @@
+services:
+  playground:
+    build:
+      context: .
+      target: playground
+    command:
+      - sh
+      - -c
+      - |
+        until node -e "fetch('http://127.0.0.1:3978/api/messages').then(()=>process.exit(0)).catch(()=>process.exit(1))"; do
+          sleep 1
+        done
+        exec agentsplayground --host 0.0.0.0 --port 56150 --disable-telemetry
+    ports:
+      - "127.0.0.1:56150:56150"
+    environment:
+      BOT_ENDPOINT: http://127.0.0.1:3978/api/messages
+      DEFAULT_CHANNEL_ID: msteams
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  teams-bot:
+    build:
+      context: .
+      target: teams-bot
+    network_mode: service:playground
+    depends_on:
+      playground:
+        condition: service_started
+    environment:
+      PORT: "3978"
+      DANGEROUSLY_ALLOW_UNAUTHENTICATED_REQUESTS: "true"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3978/api/messages').then(()=>process.exit(0)).catch(()=>process.exit(1))",
+        ]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+      start_period: 5s
+
+  dashboard:
+    build:
+      context: .
+      target: dashboard
+    ports:
+      - "127.0.0.1:5173:5173"

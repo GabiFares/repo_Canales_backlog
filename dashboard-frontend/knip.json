@@ -1,0 +1,10 @@
+{
+  "entry": [
+    "index.html",
+    "src/main.jsx",
+    "vite.config.js",
+    "eslint.config.js",
+    "src/**/*.test.{js,jsx}"
+  ],
+  "project": ["src/**/*.{js,jsx}", "vite.config.js", "eslint.config.js"]
+}

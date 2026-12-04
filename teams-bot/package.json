@@ -1,0 +1,22 @@
+{
+  "name": "teams-bot",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "node --import tsx --test src/config/env.test.ts src/features/welcome.test.ts src/features/message.test.ts",
+    "knip": "knip"
+  },
+  "dependencies": {
+    "@microsoft/teams.apps": "^2.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "knip": "^6.51.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
